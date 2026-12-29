@@ -140,18 +140,17 @@
     },
     {
       "name": "Confirm to the lead",
-      "type": "n8n-nodes-base.emailSend",
+      "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
         1120,
         0
       ],
       "parameters": {
-        "fromEmail": "hello@example.com",
-        "toEmail": "={{ $('Check and clean').item.json.email }}",
+        "sendTo": "={{ $('Check and clean').item.json.email }}",
         "subject": "We got your message",
-        "emailFormat": "text",
-        "text": "=Hi {{ $('Check and clean').item.json.name }}, thanks for your message. We will reply within one working day.",
+        "emailType": "text",
+        "message": "=Hi {{ $('Check and clean').item.json.name }}, thanks for your message. We will reply within one working day.",
         "options": {
           "appendAttribution": false
         }
@@ -248,18 +247,17 @@
     },
     {
       "name": "Remind the owner",
-      "type": "n8n-nodes-base.emailSend",
+      "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
         896,
         416
       ],
       "parameters": {
-        "fromEmail": "alerts@example.com",
-        "toEmail": "you@example.com",
+        "sendTo": "you@example.com",
         "subject": "={{ $json.subject }}",
-        "emailFormat": "text",
-        "text": "={{ $json.body }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
         "options": {
           "appendAttribution": false
         }
